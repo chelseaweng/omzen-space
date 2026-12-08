@@ -2,6 +2,8 @@ title: "米香苑"
 description: "以佛法為錨，占卜為光。在最迷茫的時刻，為你照見方向"
 taglong: "以佛法為錨，占卜為光<br>在最迷茫的時刻，為你照見方向"
 photo: assets/files/avatar.png
+logo: /assets/files/avatar.png
+lang: zh-Hant
 baseurl: ""
 url: "https://omzen.space"
 
@@ -11,17 +13,59 @@ author:
 
 profile:
   instagram: https://www.instagram.com/omzen.space
+  instagram_handle: "omzen.space"
   youtube: https://www.youtube.com/@omzen_space
+  youtube_handle: "@omzen_space"
   line: https://lin.ee/Yo6cnTl
+  line_id: "@663vuceb"
   dailydivination: https://omzen.space/dailydivination/
+  # Facebook 專頁網址尚未確認。留空時，頁面會顯示「待補」。
+  facebook: ""
+  facebook_handle: ""
   cv: false
+
+# 週日佛法課的寺院名稱與地址。留空時，頁面會顯示「待補」。
+dharma_class:
+  place_name: ""
+  place_address: ""
+
+# 最新社群貼文。每則包含 source（Instagram 或 Facebook）、title、url。
+# 留空時，頁面會顯示貼文預留位置。
+social_posts: []
+
+social:
+  name: "米香苑"
+  links:
+    - https://www.instagram.com/omzen.space
+    - https://www.youtube.com/@omzen_space
+    - https://lin.ee/Yo6cnTl
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      locale: zh_TW
+      twitter:
+        card: summary
+      image:
+        path: /assets/files/avatar.png
+        alt: 米香苑標誌
 
 exclude:
   - demo/
+  - docs/
   - cvless.gemspec
   - LICENSE
   - README.md
   - screenshot.png
+  - index.html
+  - 404.html
+  - feed.xml
+  - atom.xml
+  - sitemap.xml
+  - vendor/
+  - .bundle/
+  - script/
 
 plugins:
   - jekyll-feed

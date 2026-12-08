@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">{{ site.title }}</p>
+      <p class="footer-tagline">以佛法為錨，占卜為光</p>
+    </div>
+    <nav class="footer-nav" aria-label="頁尾">
+      <a href="{{ '/#about' | relative_url }}">關於我</a>
+      <a href="{{ '/#services' | relative_url }}">核心服務</a>
+      <a href="{{ '/#dharma' | relative_url }}">週日佛法課</a>
+      <a href="{{ '/#journal' | relative_url }}">社群近況</a>
+      <a href="{{ '/#contact' | relative_url }}">聯絡</a>
+    </nav>
+    <p class="copyright">
+      <small>&copy; <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%Y" }}</time> {{ site.title }}</small>
+    </p>
+  </div>
+</footer>
