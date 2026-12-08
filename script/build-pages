@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Build the Jekyll site and copy the files GitHub Pages serves.
+# Pages is deployed from the master branch root with .nojekyll, so Liquid
+# templates are not processed on GitHub. The committed HTML is the live site.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bundle exec jekyll build
+cp _site/index.html index.html
+cp _site/404.html 404.html
+# sitemap.xml stays hand-written so leftover theme-demo URLs are not advertised.
+# atom.xml already exists in the repo; jekyll-feed skips it while that file is present.
+echo "Jekyll build copied to the repository root."

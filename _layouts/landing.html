@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+{% include landing-head.html %}
+<body>
+  <a class="skip-link" href="#content">跳至主要內容</a>
+  {% include landing-header.html %}
+  <main id="content" class="{% if page.url == '/404.html' %}page-missing{% else %}page-home{% endif %}">
+    {% if page.url == "/404.html" %}
+      {{ content }}
+    {% else %}
+      {% include home-content.html %}
+    {% endif %}
+  </main>
+  {% include landing-footer.html %}
+</body>
+</html>
