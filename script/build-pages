@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Build the Jekyll site and copy the files GitHub Pages serves.
-# Pages is deployed from the master branch root with .nojekyll, so Liquid
-# templates are not processed on GitHub. The committed HTML is the live site.
+# Build the Jekyll site and refresh the files the branch publisher still serves.
+#
+# After Settings → Pages → Source is GitHub Actions, the live site is the
+# workflow artifact (.github/workflows/pages.yml), not these copied files.
+# Until that switch, master is served as-is because of .nojekyll. Keep the
+# committed homepage, 404, and sitemap aligned with the latest build so a
+# merge before the switch does not leave the front page stale.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 bundle exec jekyll build
 cp _site/index.html index.html
 cp _site/404.html 404.html
-# sitemap.xml stays hand-written so leftover theme-demo URLs are not advertised.
-# atom.xml already exists in the repo; jekyll-feed skips it while that file is present.
-echo "Jekyll build copied to the repository root."
+cp _site/sitemap.xml sitemap.xml
+echo "Jekyll build copied fallback HTML to the repository root."

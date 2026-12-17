@@ -6,6 +6,7 @@ logo: /assets/files/avatar.png
 lang: zh-Hant
 baseurl: ""
 url: "https://omzen.space"
+timezone: Asia/Taipei
 
 author:
   name: "子媚"
@@ -50,10 +51,23 @@ defaults:
       image:
         path: /assets/files/avatar.png
         alt: 米香苑標誌
+  - scope:
+      path: assets/files/cv.pdf
+    values:
+      sitemap: false
+  - scope:
+      type: posts
+    values:
+      layout: post
+      lang: zh-Hant
+      locale: zh_TW
+      # 文章網址：/blog/年/月/日/英文短名/
+      permalink: /blog/:year/:month/:day/:title/
 
 exclude:
   - demo/
   - docs/
+  - docs-blog/
   - cvless.gemspec
   - LICENSE
   - README.md
@@ -63,6 +77,8 @@ exclude:
   - feed.xml
   - atom.xml
   - sitemap.xml
+  - Gemfile
+  - Gemfile.lock
   - vendor/
   - .bundle/
   - script/
@@ -70,7 +86,6 @@ exclude:
 plugins:
   - jekyll-feed
   - jekyll-gist
-  - jekyll-paginate-v2
   - jekyll-seo-tag
   - jekyll-sitemap
 
@@ -80,13 +95,11 @@ sass:
 
 feed:
   path: atom.xml
+  posts_limit: 50
 
+# jekyll-paginate-v2 不再載入。先前 per_page: 1 會讓列表一次只剩一篇。
 autopages:
   enabled: false
 
 pagination:
-  enabled: true
-  per_page: 1
-  sort_reverse: true
-  permalink: /:num/
-  title: ":title &middot; Page :num"
+  enabled: false
