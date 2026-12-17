@@ -1,0 +1,85 @@
+# Builds the Jekyll site and deploys that output to GitHub Pages.
+# Runs only after a push to master. It does not change Pages settings.
+#
+# The live site updates from this workflow only after the repository owner
+# sets Settings → Pages → Source to "GitHub Actions". Until that switch,
+# .nojekyll keeps the current branch publisher from running Jekyll over the
+# committed homepage. See the pull request description for the order.
+name: Deploy site
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check the published files
+        run: |
+          set -euo pipefail
+          test -f _site/CNAME
+          test "$(tr -d '[:space:]' < _site/CNAME)" = "omzen.space"
+          test -f _site/index.html
+          test -f _site/404.html
+          test -f _site/robots.txt
+          test -f _site/sitemap.xml
+          test -f _site/atom.xml
+          test -f _site/blog/index.html
+          test -f _site/dailydivination/index.html
+          test -f _site/dailydivination/sw.js
+          test -f _site/dailydivination/manifest.webmanifest
+          test ! -e _site/posts/index.html
+          test ! -e _site/cv/index.html
+          test ! -d _site/docs
+          test ! -d _site/2022
+          test ! -d _site/demo
+          grep -q 'Sitemap: https://omzen.space/sitemap.xml' _site/robots.txt
+          grep -q 'https://omzen.space/blog/' _site/sitemap.xml
+          grep -q 'https://omzen.space/dailydivination/' _site/sitemap.xml
+          if grep -E '/posts/|/cv/|/docs/|on-the-use-of-icons|example-content|whats-jekyll|cv\.pdf' _site/sitemap.xml; then
+            echo "demo URLs leaked into the sitemap" >&2
+            exit 1
+          fi
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,11 +4,13 @@
 <body>
   <a class="skip-link" href="#content">跳至主要內容</a>
   {% include landing-header.html %}
-  <main id="content" class="{% if page.url == '/404.html' %}page-missing{% else %}page-home{% endif %}">
+  <main id="content" class="{% if page.url == '/404.html' %}page-missing{% elsif page.layout == 'post' %}page-post{% elsif page.url == '/blog/' %}page-blog{% else %}page-home{% endif %}">
     {% if page.url == "/404.html" %}
       {{ content }}
-    {% else %}
+    {% elsif page.layout == "landing" %}
       {% include home-content.html %}
+    {% else %}
+      {{ content }}
     {% endif %}
   </main>
   {% include landing-footer.html %}

@@ -28,7 +28,8 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/atom.xml' | relative_url }}">
 
   {% seo title=false %}
-  <meta name="twitter:description" content="{{ site.description }}">
+  {% assign social_description = page.description | default: page.lead | default: site.description %}
+  <meta name="twitter:description" content="{{ social_description | escape }}">
 
   {% if page.url == "/" %}
   <script type="application/ld+json">
